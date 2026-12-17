@@ -24,6 +24,10 @@ Weblate was evaluated and rejected.
   and `bin/importmap audit` : run `bin/rubocop` (`-a` fixes) and `bin/brakeman` after changing Ruby code. Style is
   rubocop-rails-omakase without `Layout/SpaceInsideArrayLiteralBrackets` (`[a, b]`). Brakeman skips `storage/`
   (`config/brakeman.yml`, the OCL checkout) ; a vetted false positive goes into `config/brakeman.ignore` with a `note`.
+  `bin/bundler-audit` reads a local advisory database that CI refreshes and the local one doesn't :
+  `bundle exec bundle-audit update` first, or it misses recent advisories. A failing `scan_ruby` on a Dependabot PR
+  usually means a new advisory on an indirect gem (main fails too) : fix it on main with
+  `bundle update --conservative <gem>`.
 - Without `OCL_REPO_URL` the app points to the real GitHub repo : don't click / call "Publier" while testing.
 - Not deployed yet : target is the user's Debian 12 server next to L'Air du Bois, behind its NGINX,
   at `localize.opencutlist.org`, systemd + rbenv, no Docker (`deploy/`).
